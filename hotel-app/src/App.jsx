@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import './App.css';
-
+import '../public/hotels.json'
 function App() {
   const [hotels, setHotels] = useState([]);
   const [search, setSearch] = useState('');
