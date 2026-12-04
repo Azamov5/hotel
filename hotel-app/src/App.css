@@ -4,93 +4,193 @@
   padding: 0;
 }
 
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17251f;
+  background: #f5f7f4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f5f5f5;
-  color: #333;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgb(218 235 220 / 55%), transparent 34rem),
+    #f5f7f4;
 }
 
 .navbar {
-  background-color: #2c3e50;
-  color: white;
-  padding: 15px 30px;
+  position: sticky;
+  z-index: 2;
+  top: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 24px;
+  padding: 18px max(24px, calc((100% - 1152px) / 2));
+  border-bottom: 1px solid #e8ece8;
+  background: rgb(255 255 255 / 92%);
+  backdrop-filter: blur(14px);
+}
+
+.navbar h2 {
+  color: #173c2c;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
 }
 
 .navbar input {
-  padding: 8px 12px;
-  border-radius: 5px;
-  border: none;
-  width: 250px;
+  width: min(100%, 340px);
+  padding: 12px 16px;
+  border: 1px solid #e0e7e1;
+  border-radius: 12px;
+  outline: none;
+  background: #f8faf8;
+  color: #17251f;
+  font: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.navbar input::placeholder {
+  color: #8a9690;
+}
+
+.navbar input:focus {
+  border-color: #438565;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(67 133 101 / 12%);
 }
 
 .container {
-  max-width: 1100px;
-  margin: 30px auto;
-  padding: 0 15px;
+  width: min(1152px, 100%);
+  margin: 0 auto;
+  padding: 34px 24px 56px;
 }
 
 .hotels-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
 }
 
 .card {
-  background-color: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  width: 340px;
   overflow: hidden;
+  border: 1px solid #e8ece8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(28 48 36 / 5%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgb(28 48 36 / 11%);
 }
 
 .card img {
+  display: block;
   width: 100%;
-  height: 180px;
+  height: 205px;
   object-fit: cover;
+  background: #e7eee8;
 }
 
 .card-body {
-  padding: 15px;
+  padding: 18px;
 }
 
 .card-body h3 {
-  margin-bottom: 8px;
-  font-size: 18px;
+  margin-bottom: 7px;
+  color: #1b2c23;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .card-body p {
-  font-size: 14px;
-  color: #666;
   margin-bottom: 10px;
+  color: #77827b;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .card-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 15px;
-  padding-top: 10px;
-  border-top: 1px solid #eee;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0ed;
 }
 
 .price {
-  font-weight: bold;
-  font-size: 16px;
-  color: #2c3e50;
+  color: #1f5a3d;
+  font-size: 15px;
+  font-weight: 750;
+  white-space: nowrap;
 }
 
 button {
-  background-color: #3498db;
-  color: white;
+  flex: 0 0 auto;
+  padding: 10px 15px;
   border: none;
-  padding: 8px 14px;
-  border-radius: 5px;
+  border-radius: 10px;
+  background: #246746;
+  color: #fff;
   cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  transition: background 160ms ease, transform 160ms ease;
 }
 
 button:hover {
-  background-color: #2980b9;
+  transform: translateY(-1px);
+  background: #194f34;
+}
+
+button:focus-visible {
+  outline: 3px solid rgb(67 133 101 / 35%);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px 18px;
+  }
+
+  .navbar input {
+    width: 100%;
+  }
+
+  .container {
+    padding: 22px 18px 40px;
+  }
+
+  .hotels-list {
+    gap: 16px;
+  }
+
+  .card img {
+    height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

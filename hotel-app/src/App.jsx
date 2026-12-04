@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
 import './App.css';
-import '../public/hotels.json'
+
+const hotelImages = [
+  '/images/hotel-1.jpg',
+  '/images/hotel-2.jpg',
+  '/images/hotel-3.jpg',
+  '/images/hotel-4.jpg',
+];
+
 function App() {
   const [hotels, setHotels] = useState([]);
   const [search, setSearch] = useState('');
@@ -43,9 +50,9 @@ function App() {
                 src={
                   hotel.image ||
                   hotel.img ||
-                  'https://unsplash.com'
+                  hotelImages[index % hotelImages.length]
                 }
-                alt="hotel"
+                alt={hotel.name || hotel.title || 'Mehmonxona'}
               />
               <div className="card-body">
                 <h3>{hotel.name || hotel.title || 'Mehmonxona'}</h3>
@@ -53,7 +60,9 @@ function App() {
                 <p>{hotel.description || hotel.desc || 'Qulay va shinam xonalar'}</p>
 
                 <div className="card-bottom">
-                  <span className="price">${hotel.price || 100} / kun</span>
+                  <span className="price">
+                    ${hotel.price_per_night?.amount ?? hotel.price ?? 100} / kun
+                  </span>
                   <button onClick={() => alert('Band qilindi!')}>Tanlash</button>
                 </div>
               </div>
